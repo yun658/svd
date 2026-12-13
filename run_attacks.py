@@ -22,7 +22,7 @@ summary = {}
 for f in files:
     print(f"\n===== {f.name} =====")
     y, _ = librosa.load(f, sr=sr, mono=True)
-    yw = embed(y, enc_bits, snr0=45.0)
+    yw = embed(y, enc_bits, snr0=40.0)
     save_wav(out / f"{f.stem}_watermarked.wav", yw)
     img, bits = extract(yw, len(wm_bits), shape)
     Image.fromarray(img).save(out / f"{f.stem}_extracted.png")
