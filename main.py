@@ -11,7 +11,7 @@ y, _ = librosa.load("data/processed/Future.wav", sr=SR, mono=True)
 wm_bits, shape = image_to_bits("watermark.png")
 enc_bits = encrypt(wm_bits)                  # 加密后再嵌入
 
-y_wm = embed(y, enc_bits, snr0=30.0)
+y_wm = embed(y, enc_bits, snr0=40.0)
 save_wav("data/Future_watermarked.wav", y_wm, SR)
 
 ext_img, ext_bits = extract(y_wm, len(wm_bits), shape)

@@ -1,3 +1,7 @@
 .venv/
 data/raw/
 __pycache__/
+*.zip
+results/*.wav
+data/test_*.wav
+tmp_*.wav

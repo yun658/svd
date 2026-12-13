@@ -41,23 +41,25 @@ def mp3(x, sr, bitrate="128k"):
 def aac(x, sr, bitrate="128k"):
     return _codec(x, sr, "m4a", bitrate)
 
-def crop(x, sr, ratio=0.1, seed=0):                # 随机裁剪（置零一段）
+def crop(x, sr, n_zero=3000, seed=0):            # 裁剪：随机置零3000个采样点（对齐论文 Cropping 3000）
     rng = np.random.default_rng(seed)
-    n = int(len(x) * ratio)
+    n = min(n_zero, len(x))
     s = rng.integers(0, len(x) - n)
     y = x.copy()
     y[s:s + n] = 0
     return y
 
 ATTACKS = {
-    "AWGN(30dB)":   lambda x, sr: awgn(x, sr, 30),
-    "重采样":        resample,
-    "重量化":        requantize,
-    "缩放+10%":     lambda x, sr: amplitude_scale(x, sr, 1.1),
-    "缩放-10%":     lambda x, sr: amplitude_scale(x, sr, 0.9),
-    "回声":          echo,
-    "MP3(128k)":    lambda x, sr: mp3(x, sr, "128k"),
-    "MP3(64k)":     lambda x, sr: mp3(x, sr, "64k"),
-    "AAC(128k)":    aac,
-    "裁剪(10%)":    crop,
+    "AWGN":            lambda x, sr: awgn(x, sr, 30),
+    "Re-sampling":     resample,
+    "Re-quantization": requantize,
+    "Echo":            echo,
+    "Amplitude +10%":  lambda x, sr: amplitude_scale(x, sr, 1.1),
+    "Amplitude -10%":  lambda x, sr: amplitude_scale(x, sr, 0.9),
+    "Amplitude +20%":  lambda x, sr: amplitude_scale(x, sr, 1.2),
+    "Amplitude -20%":  lambda x, sr: amplitude_scale(x, sr, 0.8),
+    "Mp3 128kbps":     lambda x, sr: mp3(x, sr, "128k"),
+    "Mp3 64kbps":      lambda x, sr: mp3(x, sr, "64k"),
+    "AAC 128kbps":     aac,
+    "Cropping 3000":   crop,
 }
