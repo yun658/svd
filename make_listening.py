@@ -1,4 +1,4 @@
-import numpy as np, librosa, shutil
+import librosa, shutil
 from pathlib import Path
 from utils import image_to_bits, save_wav
 from embed import embed
@@ -9,9 +9,9 @@ enc = encrypt(wm_bits)
 sr = 44100
 out = Path("listening_test"); out.mkdir(exist_ok=True)
 
-names = ["dance", "folk", "pop", "Future", "english", "french", "spanish"]
+names = ["dance", "folk", "pop", "english", "french", "spanish"]
 
-# 第一层：7 段音频，SNR0=30（原算法，对齐论文）
+# 第一层：论文 6 类音频，SNR0=30
 for n in names:
     y, _ = librosa.load(f"data/processed/{n}.wav", sr=sr, mono=True)
     save_wav(out / f"{n}_snr30.wav", embed(y, enc, snr0=30.0))
@@ -22,7 +22,7 @@ for n in ["pop", "english"]:
     for s in [25, 35, 40, 45]:
         save_wav(out / f"{n}_snr{s}.wav", embed(y, enc, snr0=float(s)))
 
-# 可选但推荐：修复版（floor=2.0）样本，验证"修复不引入可闻失真"
+# 修复版（floor=2.0）样本，验证修复不引入额外可闻失真
 for n in ["pop", "english"]:
     y, _ = librosa.load(f"data/processed/{n}.wav", sr=sr, mono=True)
     save_wav(out / f"{n}_snr30_floor.wav", embed(y, enc, snr0=30.0, floor_ratio=2.0))
