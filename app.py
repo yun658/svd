@@ -26,7 +26,7 @@ with gr.Blocks(title="音频水印演示系统") as demo:
     gr.Markdown("# SVD 自适应鲁棒音频水印演示系统\n复现论文：A novel SVD-based adaptive robust audio watermarking algorithm (MTAP 2024)")
     with gr.Tab("嵌入水印"):
         a1 = gr.Audio(type="filepath", label="上传原始音频（≥10秒）")
-        s1 = gr.Slider(30, 55, value=40, step=1, label="SNR0 参数 (dB)")
+        s1 = gr.Slider(30, 55, value=30, step=1, label="SNR0 参数 (dB)")
         b1 = gr.Button("嵌入", variant="primary")
         o1 = gr.Audio(type="filepath", label="含水印音频（可播放/下载）")
         t1 = gr.Textbox(label="结果", interactive=False)

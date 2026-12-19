@@ -2,7 +2,7 @@ import numpy as np
 import pywt
 
 def frame_audio(x, n_frames):
-    ls = 16 * (len(x) // (16 * n_frames))    # 论文公式(1)：帧长取16的倍数
+    ls = 16 * (len(x) // (16 * n_frames))    # 论文公式（5）：帧长取16的倍数
     return np.asarray(x[: ls * n_frames], dtype=np.float64).reshape(n_frames, ls)
 
 def embed_frame(xi, bit, snr0, wavelet="haar", delta_floor=0.0):

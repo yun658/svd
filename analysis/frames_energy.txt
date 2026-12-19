@@ -1,0 +1,9 @@
+english   No attack        低能量帧误码 =   0.0%  高能量帧误码 =   0.0%
+english   AWGN             低能量帧误码 =  34.0%  高能量帧误码 =   0.0%
+english   Echo             低能量帧误码 =  29.3%  高能量帧误码 =   3.1%
+english   Re-quantization  低能量帧误码 =  39.3%  高能量帧误码 =   0.0%
+french    No attack        低能量帧误码 =   0.0%  高能量帧误码 =   0.0%
+french    AWGN             低能量帧误码 =  39.5%  高能量帧误码 =   0.2%
+french    Echo             低能量帧误码 =  32.2%  高能量帧误码 =   2.1%
+french    Re-quantization  低能量帧误码 =  39.3%  高能量帧误码 =   0.8%
+folk      No attack        低能量帧误码 =   3.7%  高能量帧误码 =   0.0%

@@ -1,0 +1,1 @@
+measured AWGN SNR = 29.998000106843143 dB

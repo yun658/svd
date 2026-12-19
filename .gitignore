@@ -4,4 +4,14 @@ __pycache__/
 *.zip
 results/*.wav
 data/test_*.wav
-tmp_*.wav
+tmp_*.wavlistening_test/ 
+listening_trials/ 
+results_backup/ 
+data/*.wav 
+data/processed/ 
+*.docx 
+~$* 
+results/summary.csv 
+data/ 
+/results*.txt 
+sweep_out.txt 

@@ -11,7 +11,8 @@ from attacks import ATTACKS
 wm_bits, shape = image_to_bits("watermark.png")
 enc = encrypt(wm_bits)
 sr = 44100
-files = [f for f in sorted(Path("data/processed").glob("*.wav")) if "silence" not in f.name]
+files = [f for f in sorted(Path("data/processed").glob("*.wav"))
+         if "silence" not in f.name and "future" not in f.name.lower()]
 
 print(f"{'SNR0':>6} {'平均SNR(dB)':>12} {'平均BER%':>10} {'最大BER%':>10}")
 for snr0 in [25, 30, 35, 40, 45]:

@@ -9,10 +9,10 @@ from attacks import awgn
 SR = 44100
 
 # 1. 在开头人为插入 1 秒静音，模拟真实语音的停顿段
-y, _ = librosa.load("data/processed/Future.wav", sr=SR, mono=True)
+y, _ = librosa.load("data/processed/pop.wav", sr=SR, mono=True)
 y_sil = y.copy()
 y_sil[:SR] = 0.0
-sf.write("data/processed/Future_silence.wav", y_sil, SR)
+sf.write("data/processed/pop_silence.wav", y_sil, SR)
 
 wm_bits, shape = image_to_bits("watermark.png")
 enc_bits = encrypt(wm_bits)

@@ -11,4 +11,4 @@ def ber(orig_bits, ext_bits):
 def nc(orig_img, ext_img):
     a = np.asarray(orig_img, dtype=np.float64).ravel()
     b = np.asarray(ext_img, dtype=np.float64).ravel()
-    return float(np.sum(a * b) / np.sqrt(np.sum(a**2) * np.sum(b**2)))
+    return float(np.sum(a * b) / (np.sqrt(np.sum(a**2) * np.sum(b**2)) + 1e-12))
